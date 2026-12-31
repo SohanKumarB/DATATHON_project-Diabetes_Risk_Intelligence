@@ -139,7 +139,7 @@ python train_model.py            # Retrains models and overwrites model/*.pkl + 
 
 This project includes a ready-to-use [Render Blueprint](https://render.com/docs/blueprint-spec) (`render.yaml`), so deploying takes about a minute:
 
-1. Push this repository to GitHub (already done for the `main` branch).
+1. Make sure the deployment files (`render.yaml`, `Procfile`, updated `requirements.txt`) are on the branch you deploy from — for example, merge the `arena/d6b9712d-datathon-project` pull request into `main` first (the Blueprint is configured for the `main` branch).
 2. In the [Render Dashboard](https://dashboard.render.com), choose **New + → Blueprint**.
 3. Connect your GitHub account and select this repository. Render reads `render.yaml` automatically.
 4. Review the service settings and click **Apply**. Render installs the dependencies, starts the app with Gunicorn, and gives you a public URL like `https://diabetes-risk-intelligence.onrender.com`.
