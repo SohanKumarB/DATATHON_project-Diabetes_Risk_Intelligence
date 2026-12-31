@@ -2,6 +2,8 @@
 
 An end-to-end healthcare data analytics and machine learning web application built on the **BRFSS 2015 Diabetes Health Indicators** dataset. It explores three variants of the dataset, trains and evaluates a classification model for each, and exposes an interactive Flask dashboard for dataset exploration, risk assessment, and PDF report generation.
 
+**🌐 Live Demo:** [https://diabetes-risk-intelligence.onrender.com](https://diabetes-risk-intelligence.onrender.com) — open this link to use the deployed web app (deployed on Render).
+
 > **Disclaimer:** Model outputs are educational classification estimates, not medical diagnoses.
 
 ---
@@ -137,12 +139,15 @@ python train_model.py            # Retrains models and overwrites model/*.pkl + 
 
 ## Deployment (Render)
 
-This project includes a ready-to-use [Render Blueprint](https://render.com/docs/blueprint-spec) (`render.yaml`), so deploying takes about a minute:
+**Live site:** [https://diabetes-risk-intelligence.onrender.com](https://diabetes-risk-intelligence.onrender.com)
 
-1. Make sure the deployment files (`render.yaml`, `Procfile`, updated `requirements.txt`) are on the branch you deploy from — for example, merge the `arena/d6b9712d-datathon-project` pull request into `main` first (the Blueprint is configured for the `main` branch).
-2. In the [Render Dashboard](https://dashboard.render.com), choose **New + → Blueprint**.
-3. Connect your GitHub account and select this repository. Render reads `render.yaml` automatically.
-4. Review the service settings and click **Apply**. Render installs the dependencies, starts the app with Gunicorn, and gives you a public URL like `https://diabetes-risk-intelligence.onrender.com`.
+This project is deployed on Render using the ready-to-use [Render Blueprint](https://render.com/docs/blueprint-spec) (`render.yaml`) included in this repository. To deploy your own instance, it takes about a minute:
+
+1. Make sure the deployment files (`render.yaml`, `Procfile`, updated `requirements.txt`) are on the branch you deploy from (the Blueprint is configured for the `main` branch).
+2. In the [Render Dashboard](https://dashboard.render.com), choose **New + → Blueprint**, connect your GitHub account, and select this repository. Render reads `render.yaml` automatically.
+   - Blueprint name: `diabetes-risk-intelligence`
+   - Blueprint path: `./render.yaml`
+3. Review the service settings and click **Apply**. Render installs the dependencies, starts the app with Gunicorn, and serves it at `https://diabetes-risk-intelligence.onrender.com` (your own instance gets its own `.onrender.com` URL).
 
 The Blueprint creates a Python web service with these settings:
 
