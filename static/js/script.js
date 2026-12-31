@@ -493,44 +493,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ?.addEventListener("click", downloadPDF);
 
     // =====================================
-    // REPORT POPUP
-    // =====================================
-
-    const reportModal = document.getElementById("reportModal");
-
-    if (reportModal) {
-
-        try {
-
-            if (!sessionStorage.getItem("reportPromptShown")) {
-
-                reportModal.hidden = false;
-
-                sessionStorage.setItem(
-                    "reportPromptShown",
-                    "true"
-                );
-            }
-
-        } catch (error) {
-            console.warn(error);
-        }
-    }
-
-    document.getElementById("confirmReport")
-        ?.addEventListener("click", () => {
-
-            reportModal.hidden = true;
-            downloadPDF();
-        });
-
-    document.getElementById("skipReport")
-        ?.addEventListener("click", () => {
-
-            reportModal.hidden = true;
-        });
-
-    // =====================================
     // SMOOTH SCROLLING
     // =====================================
 

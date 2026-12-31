@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diabetes Risk Intelligence</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=6">
 
     <script src="{{ url_for('static', filename='js/plotly.min.js') }}"></script>
 </head>
@@ -430,25 +430,7 @@
         <p class="footer-copy">© 2026 Diabetes Risk Intelligence</p>
     </footer>
 
-    <!-- REPORT POPUP -->
-    <div id="reportModal" class="report-modal" hidden>
-        <div class="modal-content">
-            <h2>Your Project Report Is Ready!</h2>
-            <p>Would you like to download the latest report?</p>
-
-            <div class="button-row">
-                <button id="confirmReport" class="primary-button">
-                    Yes, Download
-                </button>
-
-                <button id="skipReport" class="secondary-button">
-                    Maybe Later
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script src="{{ url_for('static', filename='js/script.js') }}?v=6"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=7"></script>
 
 </body>
 
