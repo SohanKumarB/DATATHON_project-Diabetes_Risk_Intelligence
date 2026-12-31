@@ -110,8 +110,8 @@ The pre-trained `.pkl` files are included in `model/`, so the web app runs witho
 ### Installation
 
 ```bash
-git clone https://github.com/SohanKumarB/DATATHON-project.git
-cd DATATHON-project
+git clone https://github.com/SohanKumarB/DATATHON_project-Diabetes_Risk_Intelligence.git
+cd DATATHON_project-Diabetes_Risk_Intelligence
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
