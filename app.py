@@ -5,6 +5,7 @@ from datetime import datetime
 import pandas as pd
 import joblib
 import io
+import os
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -635,6 +636,7 @@ def download_report():
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
-        port=5000,
-        debug=True
+        # Render (and most PaaS providers) inject the port via $PORT.
+        port=int(os.environ.get("PORT", 5000)),
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1"
     )

@@ -135,6 +135,34 @@ python train_model.py            # Retrains models and overwrites model/*.pkl + 
 
 ---
 
+## Deployment (Render)
+
+This project includes a ready-to-use [Render Blueprint](https://render.com/docs/blueprint-spec) (`render.yaml`), so deploying takes about a minute:
+
+1. Push this repository to GitHub (already done for the `main` branch).
+2. In the [Render Dashboard](https://dashboard.render.com), choose **New + → Blueprint**.
+3. Connect your GitHub account and select this repository. Render reads `render.yaml` automatically.
+4. Review the service settings and click **Apply**. Render installs the dependencies, starts the app with Gunicorn, and gives you a public URL like `https://diabetes-risk-intelligence.onrender.com`.
+
+The Blueprint creates a Python web service with these settings:
+
+| Setting | Value |
+|---|---|
+| Build command | `pip install -r requirements.txt` |
+| Start command | `gunicorn -w 1 --threads 4 --timeout 120 -b 0.0.0.0:$PORT app:app` |
+| Python version | 3.13.0 (`PYTHON_VERSION` env var) |
+| Health check | `/api/status` |
+| Plan | Free |
+
+Notes:
+
+- **Single Gunicorn worker is intentional.** `app.py` caches all three datasets in memory after the first request, so extra workers would multiply RAM usage. Threads handle concurrent requests on the one worker.
+- **Free plan limits:** the service spins down after ~15 minutes of inactivity (first request after that takes up to a minute to wake) and has 512 MB RAM, which is enough for the cached datasets. If you see restarts/OOM errors, upgrade the instance to **Standard (2 GB)** in the Render dashboard.
+- **Python/scikit-learn versions:** the committed `.pkl` models were pickled with scikit-learn 1.10.0, which needs Python ≥ 3.12. `requirements.txt` pins `scikit-learn==1.10.0` and the Blueprint sets Python 3.13.0, so the models load without version warnings.
+- Deploys are automatic: every push to `main` triggers a new Render deploy. A `Procfile` with the same Gunicorn command is also included for manual (non-Blueprint) service creation.
+
+---
+
 ## API Reference
 
 | Method | Endpoint | Description |
