@@ -1,0 +1,18 @@
+# Render Blueprint - one-click deploy
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: diabetes-risk-intelligence
+    runtime: python
+    branch: main
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Single worker: app.py caches all 3 datasets in memory, so extra
+    # workers would multiply RAM usage. Threads handle concurrent requests.
+    startCommand: gunicorn -w 1 --threads 4 --timeout 120 -b 0.0.0.0:$PORT app:app
+    healthCheckPath: /api/status
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: FLASK_DEBUG
+        value: "0"
